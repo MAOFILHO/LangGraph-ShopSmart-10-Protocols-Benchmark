@@ -17,11 +17,8 @@ ShopSmart is a mid-size e-commerce platform processing **50,000** customer suppo
 | Platinum customers wait in the queue | VIP customers get the same treatment as everyone else |
 | No conversation memory | Customers repeat themselves when they call back |
 
-
-
 ## The Solution: Multi-Agent System
 A production-grade multi-agent customer support system built with **LangChain**, **LangGraph**, and 10 protocols for Benchmark.
-
 
 ## Agentic Patterns Implemented
 
@@ -36,7 +33,6 @@ A production-grade multi-agent customer support system built with **LangChain**,
 9. **10 Communication Protocols** — MCP-first architecture: tools defined in `mcp_server.py`, accessed via `mcp_client.py`. Google A2A spec (Agent Cards, Task lifecycle, Registry) — used for real handler-to-handler delegation. REST, GraphQL, gRPC (Phase 1), Webhook, WebSocket (Phase 2), MQTT, AMQP via Docker brokers (Phase 3), SOAP (Phase 4) — each wired into a real specialist agent's tool-calling loop and instrumented with the same shared fault-injection/timing seam (`fault_injector.py`, `protocol_timing.py`). All 10 protocols are directly comparable via `make benchmark` or the Streamlit "🔌 Protocol Benchmark" tab
 10. **Dual Observability** — LangSmith auto-tracing + Langfuse callbacks
 
-
 ## Results & Impact
 These estimates are grounded in real-world results from companies using AI support automation (e.g., Intercom, Zendesk AI, Klarna AI assistant, and IBM Watson Assistant case studies):
 
@@ -46,7 +42,6 @@ These estimates are grounded in real-world results from companies using AI suppo
 - **20–35%** improvement in first-response time with AI triage and prioritization.
 - **15–25%** CSAT increase when memory + faster responses are introduced.
 - **70%+** reduction in policy inconsistency when using centralized knowledge (RAG).
-
 
 ## Architecture
 
@@ -138,7 +133,6 @@ graph TD
     H -.-> PROTO
 ```
 
-
 ## LangGraph Diagram
 
 ```mermaid
@@ -184,7 +178,6 @@ graph TD;
 - Humans stay in the loop: Critical decisions still go to human managers
 - RAG ensures consistency: All agents reference the same policy knowledge base
 
-
 ### System Summary
 
 | Component | Details |
@@ -199,7 +192,6 @@ graph TD;
 | **Protocols Benchmarked** | 10 — REST, GraphQL, gRPC, Webhook, WebSocket, MQTT, AMQP, SOAP, MCP, A2A |
 | **Observability** | LangSmith (auto-trace) + Langfuse (callback) |
 | **Frontend** | Streamlit (chat, manager review, dashboard, Protocol Benchmark tab, observability) |
-
 
 ### Data
 
@@ -234,7 +226,6 @@ else → order_handler (fallback)
 - Legal threats or social media threats
 - High-value disputes > $500
 
-
 ## MCP-First Tool Architecture
 
 MCP (Model Context Protocol) is the **standard** for tool access in this project, not an add-on:
@@ -256,7 +247,6 @@ MCP (Model Context Protocol) is the **standard** for tool access in this project
 - **`mcp_client.py`** — Bridges MCP tools to LangChain `StructuredTool` objects for agent consumption.
 - **`make mcp`** — Starts the MCP server standalone for external clients (stdio transport).
 
-
 ## Prerequisites
 
 - **Python 3.12** (tested on 3.12.10; setup script enforces 3.12)
@@ -266,20 +256,16 @@ MCP (Model Context Protocol) is the **standard** for tool access in this project
 - **Docker Desktop** (only needed for the protocol benchmark's MQTT/AMQP brokers — Mosquitto + RabbitMQ, via `docker-compose.yml`; not required for the core ShopSmart chat/graph functionality)
 - **Local ports 8001-8006** free (REST, GraphQL, gRPC, Webhook, WebSocket, SOAP protocol servers started by `make protocols-up`), plus **1883** (MQTT) and **5672**/**15672** (AMQP/RabbitMQ management) if running the full protocol benchmark
 
-<img width="901" height="77" alt="Screenshot 2026-06-19 at 11 48 46 PM" src="https://github.com/user-attachments/assets/0984914a-2ffd-4fbb-85c5-e39e528cd696" />
+<img width="901" alt="python3.12 --version output" src="docs/screenshots/cli-python-version.png" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
-<img width="820" height="406" alt="Screenshot 2026-06-19 at 11 07 23 PM" src="https://github.com/user-attachments/assets/cfaaf2f4-23cb-4ea9-ba86-5414b05a92fa" />
+<img width="820" alt=".env.example: API key section" src="docs/screenshots/env-example-api-keys.png" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
-<img width="782" height="708" alt="Screenshot 2026-07-06 at 1 52 39 PM" src="https://github.com/user-attachments/assets/0052bc93-8772-4d3c-a3c3-db3ddeaa7259" />
+<img width="782" alt=".env.example: protocol benchmark settings, phases 1-3" src="docs/screenshots/env-example-protocols-1.png" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
-<img width="716" height="529" alt="Screenshot 2026-07-06 at 1 53 02 PM" src="https://github.com/user-attachments/assets/016b1573-17cb-42ef-991b-00b69ecdebae" />
-
+<img width="716" alt=".env.example: protocol benchmark settings, phases 3-4" src="docs/screenshots/env-example-protocols-2.png" />
 
 ## Quick Start
 
@@ -329,36 +315,28 @@ make responders-down
 make brokers-down
 ```
 
-<img width="1040" height="378" alt="Screenshot 2026-06-19 at 11 53 06 PM" src="https://github.com/user-attachments/assets/775f44f6-076d-472c-9289-ad0fff04520a" />
+<img width="1040" alt="make setup output" src="docs/screenshots/cli-make-setup.png" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
-<img width="901" height="77" alt="Screenshot 2026-06-19 at 11 48 46 PM" src="https://github.com/user-attachments/assets/67256e89-2bcc-4560-8bc0-d75ffe6b1d7a" />
+<img width="901" alt="python3.12 --version output" src="docs/screenshots/cli-python-version.png" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
-<img width="1079" height="645" alt="Screenshot 2026-06-19 at 8 09 29 PM" src="https://github.com/user-attachments/assets/8aa778fb-acd1-4c89-8264-9e64d317084d" />
+<img width="1079" alt="make smoke: offline smoke, PII and tool tests passing" src="docs/screenshots/cli-make-smoke.png" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
-<img width="1079" height="648" alt="Screenshot 2026-06-19 at 8 10 10 PM" src="https://github.com/user-attachments/assets/edc72c92-6506-4163-91ed-3db6595506ff" />
+<img width="1079" alt="make test: full test suite results" src="docs/screenshots/cli-make-test.png" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
-<img width="1066" height="642" alt="Screenshot 2026-06-19 at 8 22 30 PM" src="https://github.com/user-attachments/assets/84df3f8f-b9aa-4722-ae07-c89f55bf3eb2" />
+<img width="1066" alt="make run: a sample ticket processed end to end via the CLI" src="docs/screenshots/cli-make-run.png" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
-<img width="1069" height="636" alt="Screenshot 2026-06-19 at 8 23 18 PM" src="https://github.com/user-attachments/assets/90f93db5-b757-45ad-a1e6-569766b2f1c0" />
+<img width="1069" alt="make protocols-up, brokers-up and responders-up output" src="docs/screenshots/cli-protocol-stack-up.png" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
-<img width="1072" height="718" alt="Screenshot 2026-06-19 at 11 32 02 PM" src="https://github.com/user-attachments/assets/356d1f55-6f54-4b9e-81c3-c04ddd4a8184" />
+<img width="1072" alt="make benchmark: 10-protocol comparison summary" src="docs/screenshots/cli-make-benchmark.png" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
-<img width="1078" height="438" alt="Screenshot 2026-06-19 at 8 24 55 PM" src="https://github.com/user-attachments/assets/8166f0bd-94d0-4831-af79-8075e4ec79e1" />
-
+<img width="1078" alt="make diagram output" src="docs/screenshots/cli-make-diagram.png" />
 
 ## Cleanup & Reinstall
 
@@ -373,7 +351,7 @@ make clean
 # Option 2: Full cleanup (removes .venv for fresh reinstall)
 make cleanup
 ```
-<img width="1051" height="252" alt="Screenshot 2026-06-19 at 7 31 02 PM" src="https://github.com/user-attachments/assets/1684270f-c5ac-44dd-b65d-2ae02e37ffb3" />
+<img width="1051" alt="make clean output" src="docs/screenshots/cli-make-clean.png" />
 
 After `make cleanup`, reinstall with:
 
@@ -385,7 +363,6 @@ make test           # full test suite (requires OPENAI_API_KEY)
 make run            # process a sample ticket via CLI
 make app            # launch Streamlit frontend
 ```
-
 
 ## Project Structure
 
@@ -434,7 +411,6 @@ LangGraph-ShopSmart-10-Protocols-Benchmark/
 | gpt-4.1-mini | Secondary (response formatter) | 0.3 |
 | text-embedding-3-small | RAG embeddings | — |
 
-
 ## Environment Variables
 
 ### Core
@@ -460,7 +436,6 @@ LangGraph-ShopSmart-10-Protocols-Benchmark/
 | `FAULT_MODE_<PROTOCOL>` | Per-protocol fault injection: `none` \| `timeout` \| `error` \| `malformed` \| `refused` (e.g. `FAULT_MODE_MQTT=timeout`) |
 | `<PROTOCOL>_TIMEOUT_S` | Per-protocol client timeout in seconds |
 | `<PROTOCOL>_MAX_RETRIES` | Per-protocol max retry attempts on failure |
-
 
 ### Benchmark Baselines
 
@@ -497,27 +472,21 @@ Produced via `make benchmark` (or the Streamlit "🔌 Protocol Benchmark" tab), 
 
 **A2A's latency variance is dominated by nested-LLM-call risk, not the A2A transport itself.** A follow-up 15-ticket run produced `A2A p50 = 19,459 ms` but `A2A p95 = 1,304,067 ms` (~21.7 minutes) on the exact same protocol — a ~65x spread within one protocol's own results. The cause: one A2A call's nested `order_specialist.invoke()` happened to hit an OpenAI rate-limit retry storm, and since `timed_protocol_call` measures wall-clock time around the *entire* A2A call (including whatever the delegated agent does internally), that retry delay is fully absorbed into the A2A latency figure — while `error_rate`/`retry_rate` stayed at 0% (those track transport-level retries in `protocol_timing.py`, not the OpenAI SDK's own internal backoff, which happens one layer deeper inside the nested call). In other words: A2A is the one protocol here whose measured latency is only as predictable as the LLM call graph behind it, which is itself a notable finding about delegating work via A2A vs. a direct RPC/pub-sub protocol.
 
-
 ## 🔌 Web App - Protocol Benchmark tab
 
-<img width="1421" height="696" alt="Screenshot 2026-07-06 at 8 01 26 AM" src="https://github.com/user-attachments/assets/82f634ac-7e64-40a9-8dd0-637bccf64561" />
+<img width="1421" alt="Protocol Benchmark tab before a run" src="docs/screenshots/web-benchmark-tab.png" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
-<img width="1070" height="647" alt="Screenshot 2026-07-06 at 10 05 33 AM" src="https://github.com/user-attachments/assets/5be6c226-6f50-4767-be10-6eaa97b395f9" />
+<img width="1070" alt="Protocol Benchmark tab: results table" src="docs/screenshots/web-benchmark-results-table.png" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
-<img width="1081" height="371" alt="Screenshot 2026-07-06 at 10 05 05 AM" src="https://github.com/user-attachments/assets/995d815f-37bc-45a5-bf04-15a910b4f710" />
+<img width="1081" alt="Protocol Benchmark tab: p50 vs p95 latency chart" src="docs/screenshots/web-benchmark-latency.png" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
-<img width="1084" height="393" alt="Screenshot 2026-07-06 at 10 04 28 AM" src="https://github.com/user-attachments/assets/f63f0505-2648-47b2-a6c7-f5968a47ffb8" />
+<img width="1084" alt="Protocol Benchmark tab: payload size chart" src="docs/screenshots/web-benchmark-payload.png" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
-<img width="1137" height="669" alt="Screenshot 2026-07-06 at 9 33 05 AM" src="https://github.com/user-attachments/assets/68339d77-c3d3-453b-a353-f2c24bf20ac9" />
-
+<img width="1137" alt="output/protocol_comparison.png latency chart" src="docs/screenshots/benchmark-latency-chart.png" />
 
 ### CLI Commands
 
@@ -526,7 +495,7 @@ make metrics    # Print system summary to stdout
 make test       # Run full test suite (includes routing accuracy)
 make smoke      # Quick validation (no API key required for offline tests)
 ```
-<img width="1046" height="416" alt="Screenshot 2026-06-19 at 11 39 37 PM" src="https://github.com/user-attachments/assets/7a17afb3-4e9a-4fd2-8bcd-882bea056429" />
+<img width="1046" alt="make metrics: system summary" src="docs/screenshots/cli-make-metrics.png" />
 
 ## Troubleshooting
 
@@ -542,9 +511,6 @@ cat .env | grep OPENAI_API_KEY
 ### OpenAI 429 "insufficient_quota" errors
 
 Your OpenAI API key has no credits or billing is not enabled. Go to [platform.openai.com/settings/organization/billing](https://platform.openai.com/settings/organization/billing) and add a payment method or purchase credits. The full test suite costs under $0.50.
-
-<img width="1087" height="448" alt="Screenshot 2026-06-19 at 6 11 50 PM" src="https://github.com/user-attachments/assets/c8aa5a88-56d0-4309-838a-d5e04cff7b69" />
-
 
 ### ImportError: `create_tool_calling_agent` or `create_react_agent`
 
@@ -612,10 +578,9 @@ This project requires **Python 3.12** (tested on 3.12.10). The setup script enfo
 brew install python@3.12     # Homebrew
 pyenv install 3.12.10        # pyenv
 ```
-<img width="901" height="77" alt="Screenshot 2026-06-19 at 11 48 46 PM" src="https://github.com/user-attachments/assets/23e1b659-1335-4af8-a608-95c11526cc9d" />
+<img width="901" alt="python3.12 --version output" src="docs/screenshots/cli-python-version.png" />
 
 If you see syntax errors related to `str | None` or `dict[str, list]`, your Python version is too old. Check with `python3.12 --version`.
-
 
 ## System Metrics Reference
 
@@ -631,8 +596,7 @@ If you see syntax errors related to `str | None` or `dict[str, list]`, your Pyth
 | **Category Distribution** | Breakdown of tickets by category | — |
 | **Priority Distribution** | Breakdown of tickets by priority level | — |
 
-<img width="1071" height="596" alt="Screenshot 2026-06-19 at 7 07 22 PM" src="https://github.com/user-attachments/assets/6459d110-34c4-4d7f-ada3-8ff5640d87d6" />
-
+<img width="1071" alt="Dashboard tab: system metrics, category distribution, latency" src="docs/screenshots/web-dashboard.png" />
 
 ### Observability Metrics (LangSmith + Langfuse)
 
@@ -644,73 +608,49 @@ If you see syntax errors related to `str | None` or `dict[str, list]`, your Pyth
 | **Custom Scores** | Both | Routing accuracy score per classification |
 | **Error Rate** | Both | Failed LLM calls or tool errors |
 
-<img width="1165" height="651" alt="Screenshot 2026-06-19 at 6 38 04 PM" src="https://github.com/user-attachments/assets/e0a93de3-3dbc-44db-b466-6a816df2b0d0" />
+<img width="1165" alt="LangSmith project overview: trace count, latency, cost, tool calls" src="docs/screenshots/obs-langsmith-overview.png" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
-<img width="1429" height="742" alt="Screenshot 2026-06-19 at 6 38 47 PM" src="https://github.com/user-attachments/assets/3af305a1-a589-45b0-b770-a3681f2673d8" />
+<img width="1429" alt="LangSmith trace list for the LangGraph pipeline" src="docs/screenshots/obs-langsmith-traces.png" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
-<img width="1422" height="701" alt="Screenshot 2026-06-19 at 6 39 00 PM" src="https://github.com/user-attachments/assets/ef38336c-3316-41a6-b670-e0e43b4e3dbf" />
+<img width="1422" alt="LangSmith trace detail: supervisor and returns specialist runs" src="docs/screenshots/obs-langsmith-trace-detail.png" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
-<img width="950" height="693" alt="Screenshot 2026-06-19 at 6 39 45 PM" src="https://github.com/user-attachments/assets/bb408ed2-f93d-40c3-8e7c-cf773b77f3e1" />
+<img width="950" alt="Langfuse home: trace count and model costs" src="docs/screenshots/obs-langfuse-cost.png" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
-<img width="1435" height="665" alt="Screenshot 2026-06-19 at 6 41 02 PM" src="https://github.com/user-attachments/assets/d23a6f56-91c1-4602-9b3c-9119b9866d22" />
+<img width="1435" alt="Langfuse trace list with redacted inputs" src="docs/screenshots/obs-langfuse-traces.png" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
-<img width="859" height="665" alt="Screenshot 2026-06-19 at 6 41 48 PM" src="https://github.com/user-attachments/assets/92bb67f6-93e1-4ac3-9c26-37d6659bb2cf" />
+<img width="859" alt="Langfuse trace tree: supervisor, router, returns handler" src="docs/screenshots/obs-langfuse-trace-tree.png" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
-<img width="859" height="666" alt="Screenshot 2026-06-19 at 6 41 18 PM" src="https://github.com/user-attachments/assets/ebdb165a-a899-4063-96a8-a0b177fb7420" />
+<img width="859" alt="Langfuse trace timeline view" src="docs/screenshots/obs-langfuse-trace-timeline.png" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
-<img width="1116" height="519" alt="610518677-972a645c-a044-450c-a339-7fdabb6f0d95" src="https://github.com/user-attachments/assets/f685687c-4a12-44b6-98ff-d5a1adaefb40" />
+<img width="1116" alt="Langfuse latency percentiles per node" src="docs/screenshots/obs-langfuse-latency.png" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
-<img width="1116" height="553" alt="610518669-09812a34-a64f-4a55-8f08-47d83c96cd02" src="https://github.com/user-attachments/assets/70940608-363c-4ca1-bda2-a0e727e145d4" />
-
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1116" height="549" alt="610518649-0276472a-8b0c-45f0-8764-5968c73a92aa" src="https://github.com/user-attachments/assets/4c8a2e9f-ef91-429f-b762-9359fca791d4" />
-
 
 ## ShopSmart Web Application (screenshots)
 
-<img width="1436" height="743" alt="Screenshot 2026-06-19 at 6 26 10 PM" src="https://github.com/user-attachments/assets/d2b6b69c-65a6-4e25-a90f-9b06f0041250" />
+<img width="1436" alt="ShopSmart web app after Initialize System" src="docs/screenshots/web-home.png" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
-<img width="1430" height="746" alt="Screenshot 2026-06-19 at 6 32 18 PM" src="https://github.com/user-attachments/assets/aa56d5eb-e144-4e25-9b12-ca1b0dd5eb66" />
+<img width="1430" alt="Chat: order status question answered" src="docs/screenshots/web-chat-order-status.png" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
-<img width="1428" height="744" alt="Screenshot 2026-06-19 at 6 36 11 PM" src="https://github.com/user-attachments/assets/5b751aa1-3413-49d5-9feb-6c9eb8849f33" />
+<img width="1428" alt="Chat: return question handled by the returns specialist" src="docs/screenshots/web-chat-return-policy.png" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
-<img width="1430" height="748" alt="Screenshot 2026-06-19 at 6 36 32 PM" src="https://github.com/user-attachments/assets/18e6358a-8382-4bd4-85ba-0b7911b2241b" />
+<img width="1430" alt="Chat: angry ticket escalated to a manager" src="docs/screenshots/web-chat-escalation.png" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
-<img width="1098" height="659" alt="Screenshot 2026-06-19 at 7 06 19 PM" src="https://github.com/user-attachments/assets/3707d529-f545-4d91-af1a-dfc50c13ab56" />
+<img width="1098" alt="Manager Review tab: escalation queue with approve, modify, reject" src="docs/screenshots/web-manager-review.png" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
-<img width="1083" height="630" alt="Screenshot 2026-06-19 at 7 04 34 PM" src="https://github.com/user-attachments/assets/247dd5ea-0d83-421c-b7af-aedb11d4d20e" />
-
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1064" height="627" alt="Screenshot 2026-06-19 at 11 45 31 PM" src="https://github.com/user-attachments/assets/e2d3e12f-9c77-4fc5-b57c-ae904cff81b0" />
-
+<img width="1083" alt="Observability tab: LangSmith and Langfuse status" src="docs/screenshots/web-observability.png" />
 
 ## Author
 
